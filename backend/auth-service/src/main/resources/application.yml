@@ -1,0 +1,19 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/skillconnect_auth?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+app:
+  jwt:
+    # Replace this development key with a long random secret before deployment.
+    secret: ${JWT_SECRET:SkillConnect-Local-Development-Secret-Key-Change-Before-Production-2026}
+    expiration-ms: 86400000
+  allow-admin-registration: ${ALLOW_ADMIN_REGISTRATION:false}
